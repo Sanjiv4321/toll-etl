@@ -1,15 +1,11 @@
 import pandas as pd
 import pdfplumber
+from utils import to_number
 
 MONTHS = pd.date_range("2023-04-01", periods=10, freq="MS").strftime("%Y-%m-%d")
 
 
-def to_number(value):
-    value = value.replace(",", "").strip()
-    try:
-        return float(value)
-    except ValueError:
-        return None
+
 
 
 rows, skipped = [], []

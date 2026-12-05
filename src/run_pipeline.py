@@ -38,6 +38,18 @@ for name, query in CHECKS.items():
     logging.info("%s: %s", name, "PASS" if passed else "FAIL")
     if not passed:
         failed.append(name)
+
+cur.execute("""
+    CREATE TABLE IF NOT EXISTS pipeline_runs (
+        run_id INT AUTO_INCREMENT PRIMARY KEY,
+        run_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        fact_rows INT,
+        status VARCHAR(10))
+""")
+cur.execute("INSERT INTO pipeline_runs (fact_rows, status) "
+            "SELECT COUNT(*), %s FROM fact_toll",
+            ("failed" if failed else "success",))
+conn.commit()        
 conn.close()
 
 if failed:

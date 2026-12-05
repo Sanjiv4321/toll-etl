@@ -62,3 +62,7 @@ To upsert without rebuilding: run `python src/load.py`, then
 - Extraction and loading assume this PDF's 10-month layout
 - No scheduling
 - BigQuery upload is manual (Sandbox tables expire after 60 days)
+
+## Testing and run history
+- Parser unit tests: `pip install pytest`, then `python -m pytest`
+- `pipeline_runs` records each run that reaches the data checks, with row count and status
