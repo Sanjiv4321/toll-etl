@@ -1,0 +1,6 @@
+pandas
+pdfplumber
+pyarrow
+sqlalchemy
+pymysql
+cryptography

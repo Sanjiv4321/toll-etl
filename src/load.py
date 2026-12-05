@@ -26,3 +26,6 @@ url = URL.create("mysql+pymysql", username="root", password=getpass("MySQL passw
                  host="127.0.0.1", port=3306, database="toll")
 df.to_sql("stg_toll", create_engine(url), index=False, if_exists="replace", chunksize=2000)
 print("Loaded", len(df), "rows")
+
+df.to_parquet("data/toll_curated.parquet", index=False)
+print("Saved curated Parquet")
